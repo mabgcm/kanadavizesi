@@ -68,6 +68,17 @@ export const highSchool = {
   reviewedAt: '2026-11-25',
 } as const;
 
+export const trustedBusiness = {
+  path: '/kanadada-yasam/kanadada-guvenilir-isletme-ve-hizmet-bulmak',
+  title: 'Kanada’da Güvenilir İşletme ve Hizmet Nasıl Bulunur?',
+  seoTitle:
+    'Kanada’da Güvenilir İşletme ve Hizmet Bulmak: Yeni Gelenler İçin Rehber',
+  description:
+    'Kanada’ya yeni gelenler güvenilir işletme ve hizmetleri nasıl bulur? Google Haritalar, yorumlar, lisans kontrolü ve dikkat edilecek işaretler; ayrıca işletmeler yeni gelenlere internette nasıl ulaşır?',
+  publishedAt: '2026-12-15',
+  reviewedAt: '2026-12-15',
+} as const;
+
 export const arrivalPath = '/kanadada-yasam/kanadada-yasam-ve-ilk-90-gun';
 export const arrivalTitle =
   'Kanada’da İlk 90 Gün: Yeni Gelenler İçin Adım Adım Rehber';
@@ -272,6 +283,7 @@ const clusters: Cluster[] = [
       'ilk-7-gun',
       'ilk-30-gun',
       'kultur-soku-ve-yalnizlik',
+      'kanadada-guvenilir-isletme-ve-hizmet-bulmak',
     ],
   },
   {
@@ -576,6 +588,8 @@ export const articles: Article[] = clusters.flatMap((cluster, ci) => {
               ? noEnglish.title
               : path === highSchool.path
                 ? highSchool.title
+              : path === trustedBusiness.path
+                ? trustedBusiness.title
               : path === arrivalPath
                 ? arrivalTitle
                 : i === 0
@@ -602,6 +616,8 @@ export const articles: Article[] = clusters.flatMap((cluster, ci) => {
                     ? noEnglish.description
                     : path === highSchool.path
                       ? highSchool.description
+                    : path === trustedBusiness.path
+                      ? trustedBusiness.description
                   : path === arrivalPath
                   ? arrivalDescription
                   : `${title} hakkında güncel yaklaşımı, değerlendirme ölçütlerini, dikkat edilmesi gereken noktaları ve sonraki adımları öğrenin.`,
@@ -631,6 +647,7 @@ export const articles: Article[] = clusters.flatMap((cluster, ci) => {
         path === visaRefusal.path ||
         path === noEnglish.path ||
         path === highSchool.path ||
+        path === trustedBusiness.path ||
         path === arrivalPath ||
         path === '/kanada-vizesi/kanada-ziyaretci-vizesi' ||
         path === '/rehberler/turkiyeden-kanadaya-nasil-gidilir'

@@ -21,6 +21,7 @@ import { LegalWaysGuide } from '@/components/legal-ways-guide';
 import { VisaRefusalGuide } from '@/components/visa-refusal-guide';
 import { NoEnglishGuide } from '@/components/no-english-guide';
 import { HighSchoolGuide } from '@/components/high-school-guide';
+import { TrustedBusinessGuide } from '@/components/trusted-business-guide';
 import {
   articleMap,
   articles,
@@ -28,6 +29,7 @@ import {
   visaRefusal,
   noEnglish,
   highSchool,
+  trustedBusiness,
   TURKIYE_KANADA_GUIDE_DATES,
 } from '@/lib/content';
 
@@ -126,6 +128,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       modified: highSchool.reviewedAt,
       published: highSchool.publishedAt,
     });
+  if (article.path === trustedBusiness.path)
+    return pageMetadata({
+      path: article.path,
+      title: trustedBusiness.seoTitle,
+      description: trustedBusiness.description,
+      article: true,
+      modified: trustedBusiness.reviewedAt,
+      published: trustedBusiness.publishedAt,
+    });
   if (article.path === '/rehberler/turkiyeden-kanadaya-nasil-gidilir')
     return pageMetadata({
       path: article.path,
@@ -156,6 +167,7 @@ export default async function ContentPage({ params }: Props) {
   if (article.path === visaRefusal.path) return <VisaRefusalGuide />;
   if (article.path === noEnglish.path) return <NoEnglishGuide />;
   if (article.path === highSchool.path) return <HighSchoolGuide />;
+  if (article.path === trustedBusiness.path) return <TrustedBusinessGuide />;
   if (article.path === '/rehberler/turkiyeden-kanadaya-nasil-gidilir')
     return <TurkiyeKanadaGuide />;
   if (article.path === visitorVisaPath) return <VisitorVisaGuide />;
